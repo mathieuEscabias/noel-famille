@@ -16,6 +16,7 @@
   --radius: 14px;
   --radius-sm: 10px;
   --col-w: 300px;
+  --title-color: #e374c9;
   --font: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-title: 'Fraunces', Georgia, serif;
   color-scheme: dark;
@@ -202,10 +203,10 @@ code { background: var(--surface-3); padding: 1px 6px; border-radius: 6px; font-
 .col-handle:hover { background: var(--surface-3); color: var(--text); }
 .col-name {
   flex: 1; min-width: 0;
-  text-align: left;
+  text-align: center;
   border: 0; background: transparent;
   padding: 6px 8px; border-radius: 8px;
-  font-family: var(--font-title); font-weight: 600; font-size: 1.2rem;
+  font-family: var(--font-title); font-weight: 600; font-size: 1.5rem;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .col-name:hover { background: var(--surface-3); }
@@ -226,13 +227,13 @@ code { background: var(--surface-3); padding: 1px 6px; border-radius: 6px; font-
 
 /* Segments (24 / 25) */
 .day { padding: 12px 0 14px; }
-.day + .day { border-top: 1px dashed var(--border); }
+.day + .day { border-top: 3px solid #ababb2; }
 .day-title {
   margin: 0 0 10px;
   display: flex; align-items: center; gap: 8px;
-  font-size: .78rem; font-weight: 600;
+  font-size: 1rem; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase;
-  color: var(--accent);
+  color: var(--title-color);
 }
 .day-title::before {
   content: ''; width: 8px; height: 8px; border-radius: 50%;
@@ -323,10 +324,10 @@ body[data-drag-type] .group.is-empty .dish-list {
   padding: 3px 8px; border-radius: 999px;
   text-transform: uppercase; letter-spacing: .04em;
 }
-.badge-entree { color: #c4b5fd; border: 1px solid var(--accent-line); }
-.badge-plat { background: var(--accent); color: #fff; }
-.badge-dessert { background: var(--accent-soft); color: #d8ccff; }
-.badge-boisson { background: #f6f5fb; color: #4c1d95; }
+.badge-entree { color: #f5f5f5; background: #958708; }
+.badge-plat { color: #f5f5f5; background: #950101; }
+.badge-dessert { color: #f5f5f5; background: #84118e; }
+.badge-boisson { color: #4c1d95; background: #f6f5fb; }
 
 .add-dish {
   width: 100%;

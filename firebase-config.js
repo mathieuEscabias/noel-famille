@@ -7,10 +7,10 @@
 //  en "mode démo" (données enregistrées uniquement sur l'appareil).
 // ─────────────────────────────────────────────────────────────
 export const firebaseConfig = {
-  apiKey: "VOTRE_API_KEY",
-  authDomain: "VOTRE_PROJET.firebaseapp.com",
-  projectId: "VOTRE_PROJET",
-  storageBucket: "VOTRE_PROJET.appspot.com",
-  messagingSenderId: "VOTRE_SENDER_ID",
-  appId: "VOTRE_APP_ID"
+  apiKey: "AIzaSyCK-0yP8L3ntIfqrAI_QIEd0foa8yVl8A4",
+  authDomain: "noel-famille-bf86a.firebaseapp.com",
+  projectId: "noel-famille-bf86a",
+  storageBucket: "noel-famille-bf86a.firebasestorage.app",
+  messagingSenderId: "103906952402",
+  appId: "1:103906952402:web:93658d478bc9329219990b"
 };

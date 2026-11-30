@@ -1,12 +1,12 @@
 // Couche de données : Firebase (partagé) ou mode démo (localStorage)
 import { firebaseConfig } from './firebase-config.js';
 
-const FIREBASE_VERSION = '10.12.2';
+const FIREBASE_VERSION = '13.4.0';
 
 export function isFirebaseConfigured() {
   const c = firebaseConfig || {};
-  return typeof c.apiKey === 'string' && c.apiKey.length > 0 && !c.apiKey.includes('VOTRE')
-    && typeof c.projectId === 'string' && c.projectId.length > 0 && !c.projectId.includes('VOTRE');
+  return typeof c.apiKey === 'string' && c.apiKey.length > 0 && !c.apiKey.includes('AIzaSyCK-0yP8L3ntIfqrAI_QIEd0foa8yVl8A4')
+    && typeof c.projectId === 'string' && c.projectId.length > 0 && !c.projectId.includes('noel-famille-bf86a');
 }
 
 export async function createStore(onError) {

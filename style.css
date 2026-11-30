@@ -307,6 +307,16 @@ body[data-drag-type] .group.is-empty .dish-list {
 .dish.is-chosen { border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .column.is-ghost { opacity: .4; border-style: dashed; border-color: var(--accent); }
 
+
+.dish-thumb {
+  flex: 0 0 auto;
+  width: 36px; height: 36px;
+  margin: -4px -2px -4px 0;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--accent-line);
+}
+
 .badge {
   flex: 0 0 auto;
   font-size: .7rem; font-weight: 600;

@@ -247,7 +247,9 @@ function renderDish(d) {
     <li class="dish" data-id="${esc(d.id)}" data-action="open-dish" tabindex="0" role="button">
       <span class="badge badge-${t.key}">${t.label}</span>
       <span class="dish-name">${esc(d.name)}</span>
-      ${d.hasPhoto ? `<span class="dish-photo-icon" title="Photo disponible">${ICONS.camera}</span>` : ''}
+            ${d.thumb
+        ? `<img class="dish-thumb" src="${esc(d.thumb)}" alt="" loading="lazy">`
+        : (d.hasPhoto ? `<span class="dish-photo-icon" title="Photo disponible">${ICONS.camera}</span>` : '')}
     </li>`;
 }
 
@@ -628,9 +630,16 @@ function openDishForm({ person, day, dish = null }) {
           if (dish) {
             const patch = { type, name };
             if (type !== dish.type) patch.order = Date.now(); // va en bas du nouveau groupe
-            await store.updateDish(dish.id, patch, picker.changed() ? picker.value() : undefined);
+            let photo; // undefined = photo inchangée
+            if (picker.changed()) {
+              photo = picker.value();
+              patch.thumb = photo ? await makeThumb(photo) : null;
+            }
+            await store.updateDish(dish.id, patch, photo);
           } else {
-            await store.addDish({ personId: person.id, day: dayKey, type, name }, picker.value());
+            const photo = picker.value();
+            const thumb = photo ? await makeThumb(photo) : null;
+            await store.addDish({ personId: person.id, day: dayKey, type, name, thumb }, photo);
           }
           close();
         } catch (err) {
@@ -761,6 +770,24 @@ function bindPhotoPicker(root, { maxSize }) {
     loading: (on) => setStatus(on ? 'Chargement de la photo…' : ''),
     setInitial: (src) => { setStatus(''); if (!changed) show(src); },
   };
+}
+// Miniature carrée (recadrée au centre) affichée sur la carte du plat
+function makeThumb(src, size = 96) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(img.naturalWidth, img.naturalHeight);
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvas.getContext('2d').drawImage(
+        img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size,
+      );
+      resolve(canvas.toDataURL('image/jpeg', 0.7));
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
 }
 
 // Redimensionne + compresse en JPEG pour rester sous la limite Firestore (1 Mo par document)

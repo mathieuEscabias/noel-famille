@@ -93,10 +93,10 @@ async function createFirebaseStore(onError) {
       await b.commit();
     },
 
-    async addDish({ personId, day, type, name }, photo) {
+    async addDish({ personId, day, type, name, thumb = null }, photo) {
       const ref = doc(dishesCol);
       const b = writeBatch(db);
-      b.set(ref, { personId, day, type, name, hasPhoto: !!photo, order: Date.now(), createdAt: Date.now() });
+      b.set(ref, { personId, day, type, name, thumb, hasPhoto: !!photo, order: Date.now(), createdAt: Date.now() });
       if (photo) b.set(doc(photosCol, ref.id), { data: photo });
       await b.commit();
       if (photo) photoCache.set(ref.id, photo);

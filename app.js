@@ -10,6 +10,7 @@ const TYPES = [
   { key: 'entree', label: 'Entrée', plural: 'Entrées' },
   { key: 'plat', label: 'Plat', plural: 'Plats' },
   { key: 'dessert', label: 'Dessert', plural: 'Desserts' },
+  { key: 'boisson', label: 'Boisson', plural: 'Boissons' },
 ];
 const TYPE = Object.fromEntries(TYPES.map((t) => [t.key, t]));
 

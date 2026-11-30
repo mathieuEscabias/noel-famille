@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Noël famille</title>
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b10'/%3E%3Cpath d='M16 5l2.6 7.4L26 15l-7.4 2.6L16 25l-2.6-7.4L6 15l7.4-2.6z' fill='%238b5cf6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+  <!-- Écran mot de passe -->
+  <div id="gate" class="gate">
+    <form id="gate-form" class="gate-card" autocomplete="off">
+      <div class="gate-star" aria-hidden="true">✦</div>
+      <h1 class="brand brand-lg">Noël <em>famille</em></h1>
+      <p class="gate-text">Entrez le mot de passe pour accéder au site.</p>
+      <input type="password" id="gate-input" class="input" placeholder="Mot de passe"
+             autocapitalize="off" autocorrect="off" spellcheck="false" required>
+      <p id="gate-error" class="gate-error" hidden>Mot de passe incorrect.</p>
+      <button class="btn btn-primary btn-block" type="submit">Entrer</button>
+    </form>
+  </div>
+
+  <script>
+    // Ouvert en double-cliquant sur le fichier (file://) : le navigateur bloque app.js.
+    if (location.protocol === 'file:') {
+      var gf = document.getElementById('gate-form');
+      gf.addEventListener('submit', function (e) { e.preventDefault(); });
+      var err = document.getElementById('gate-error');
+      err.hidden = false;
+      err.innerHTML = 'Le site doit être ouvert via un serveur (GitHub Pages ou <code>python3 -m http.server</code>), pas en double-cliquant sur le fichier. Voir le README.';
+    }
+  </script>
+
+  <!-- Application -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <h1 class="brand">Noël <em>famille</em></h1>
+      <button id="add-person" class="icon-btn icon-btn-primary" type="button"
+              aria-label="Ajouter une personne" title="Ajouter une personne">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </header>
+
+    <div id="demo-banner" class="banner" hidden>
+      <strong>Mode démo :</strong> Firebase n'est pas encore configuré, les données restent sur cet appareil uniquement.
+      Remplissez <code>firebase-config.js</code> pour les partager.
+    </div>
+
+    <main id="board" class="board" aria-label="Tableau des repas"></main>
+
+    <div id="empty" class="empty" hidden>
+      <div class="empty-star" aria-hidden="true">✦</div>
+      <p>Personne pour l'instant.</p>
+      <p class="muted">Cliquez sur <span class="kbd">+</span> en haut à droite pour ajouter la première personne.</p>
+    </div>
+
+    <footer id="counters" class="counters" aria-label="Compteurs"></footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
